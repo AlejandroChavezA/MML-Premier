@@ -288,5 +288,15 @@
     "teams_count": 20,
     "success": true,
     "last_updated": "2026-11-07T12:43:46.572269"
+  },
+  {
+    "timestamp": "2026-11-20T22:40:19.078245",
+    "season": 2026,
+    "matches_count": 380,
+    "finished_matches": 100,
+    "scheduled_matches": 280,
+    "teams_count": 20,
+    "success": true,
+    "last_updated": "2026-11-20T22:40:19.080223"
   }
 ]

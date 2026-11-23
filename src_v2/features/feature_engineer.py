@@ -34,12 +34,16 @@ class FeatureEngineer:
     def __init__(self, data_dir: str = "data/cleaned", extra_features: Optional[List[str]] = None):
         """`extra_features`: features opcionales, no todas las ligas las quieren
         (ver core/league_config.py::LeagueConfig.extra_features, config/leagues/*.yaml).
-        Hoy el único toggle es 'elo' -- valida en el holdout de Liga MX (48.2% ->
-        51.4%) pero no en el de Premier (dentro del margen de ruido, muy poca
-        historia cargada para que el Elo diferencie equipos todavía). Sin esto,
-        `elo_diff` se calculaba para cualquier liga y solo "no aplicaba" porque
-        el modelo guardado no lo tenia en su `feature_cols` -- correcto por
-        accidente, no por diseño.
+        'elo' -- valida en el holdout de Liga MX (48.2% -> 51.4%) pero no en el de
+        Premier (dentro del margen de ruido, muy poca historia cargada para que el
+        Elo diferencie equipos todavía -- ver experiments/premier_outcome_leaderboard.jsonl
+        fase "ablation"). Sin este toggle, `elo_diff` se calculaba para cualquier liga y
+        solo "no aplicaba" porque el modelo guardado no lo tenia en su `feature_cols` --
+        correcto por accidente, no por diseño.
+        'odds' -- probabilidad implícita de mercado (`src/build_premier_odds_dataset.py`,
+        football-data.co.uk). A diferencia de 'elo'/standings, NO es point-in-time: la
+        cuota de un partido es información legítimamente disponible antes de jugarse, no
+        fuga de un resultado futuro.
         """
         self.data_dir = Path(data_dir)
         self.extra_features = set(extra_features or [])
@@ -545,6 +549,26 @@ class FeatureEngineer:
             return ELO_INITIAL_RATING
         return self._elo_ratings_by_team[team][idx - 1]
 
+    def _build_odds_lookup(self) -> None:
+        self._odds_lookup: Dict[Tuple[str, str, pd.Timestamp], Tuple[float, float, float]] = {}
+        odds_path = self.data_dir / "odds_premier_football_data_co_uk.csv"
+        if not odds_path.exists():
+            return
+        odf = pd.read_csv(odds_path, parse_dates=['date'])
+        for _, r in odf.iterrows():
+            key = (r['home_team'], r['away_team'], pd.Timestamp(r['date']).normalize())
+            self._odds_lookup[key] = (r['odds_home_prob'], r['odds_draw_prob'], r['odds_away_prob'])
+
+    def get_odds(self, home: str, away: str, date: datetime) -> Tuple[Optional[float], Optional[float], Optional[float]]:
+        """Probabilidad implícita de mercado para este partido exacto. NO es point-in-time
+        (ver __init__) -- la cuota es información pre-partido legítima. `(None, None, None)`
+        si no hay cuotas cargadas para esta liga o no se encontró el partido (ej. fixture
+        futuro todavía sin mercado abierto, o temporada sin cobertura en el CSV de origen)."""
+        if not hasattr(self, '_odds_lookup'):
+            self._build_odds_lookup()
+        key = (home, away, pd.Timestamp(date).normalize())
+        return self._odds_lookup.get(key, (None, None, None))
+
     def get_team_form_weighted(self, team: str, date: datetime, n_games: int = 5) -> float:
         """Puntos por partido de los últimos `n_games`, ponderados por el Elo del
         rival en el momento de cada partido -- "paridad": ganarle a un equipo
@@ -657,13 +681,21 @@ class FeatureEngineer:
             'is_home': 1,
         }
 
-        # Extras opt-in por liga (ver __init__) -- hoy solo 'elo'.
+        # Extras opt-in por liga (ver __init__).
         if 'elo' in self.extra_features:
             home_elo = self.get_elo(home, date)
             away_elo = self.get_elo(away, date)
             features['home_elo'] = home_elo
             features['away_elo'] = away_elo
             features['elo_diff'] = home_elo - away_elo
+
+        if 'odds' in self.extra_features:
+            oh, od, oa = self.get_odds(home, away, date)
+            # Sin cuotas para este partido: 1/3 cada uno (prior neutral), no 0 -- 0
+            # implicaria "imposible", que es peor que no tener la señal.
+            features['odds_home_prob'] = oh if oh is not None else 1 / 3
+            features['odds_draw_prob'] = od if od is not None else 1 / 3
+            features['odds_away_prob'] = oa if oa is not None else 1 / 3
         # Defensa: rellenar cualquier NaN restante con 0 (antes esto estaba
         # despues de un return y nunca se ejecutaba -- ver docs de la sesion).
         for k, v in features.items():

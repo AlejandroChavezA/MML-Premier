@@ -1,6 +1,6 @@
 REPORTE DE LIMPIEZA DE DATOS - PREMIER LEAGUE
 ==================================================
-Fecha: 2026-11-07 12:43:47
+Fecha: 2026-11-20 22:40:19
 
 TEMPORADA 2023:
   Partidos: 380 → 380
@@ -17,5 +17,5 @@ TEMPORADA 2025:
 TEMPORADA 2026:
   Partidos: 380 → 380
   Tabla posiciones: 20 → 20
-  Partidos finalizados: 94
-  Partidos programados: 285
+  Partidos finalizados: 100
+  Partidos programados: 280

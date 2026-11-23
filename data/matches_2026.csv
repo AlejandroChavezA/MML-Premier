@@ -93,12 +93,12 @@ id,date,matchday,home_team,away_team,home_score,away_score,status
 560632,2026-11-07T12:30:00Z,10,Leeds United FC,Tottenham Hotspur FC,1.0,0.0,FINISHED
 560640,2026-11-07T15:00:00Z,10,Arsenal FC,Hull City AFC,1.0,0.0,FINISHED
 560633,2026-11-07T15:00:00Z,10,Fulham FC,Newcastle United FC,1.0,1.0,FINISHED
-560641,2026-11-07T17:30:00Z,10,Nottingham Forest FC,Manchester City FC,,,IN_PLAY
-560635,2026-11-08T14:00:00Z,10,Crystal Palace FC,Liverpool FC,,,TIMED
-560636,2026-11-08T14:00:00Z,10,Sunderland AFC,Chelsea FC,,,TIMED
-560637,2026-11-08T14:00:00Z,10,Ipswich Town FC,AFC Bournemouth,,,TIMED
-560638,2026-11-08T14:00:00Z,10,Brighton & Hove Albion FC,Brentford FC,,,TIMED
-560639,2026-11-08T16:30:00Z,10,Manchester United FC,Aston Villa FC,,,TIMED
+560641,2026-11-07T17:30:00Z,10,Nottingham Forest FC,Manchester City FC,3.0,1.0,FINISHED
+560635,2026-11-08T14:00:00Z,10,Crystal Palace FC,Liverpool FC,1.0,3.0,FINISHED
+560636,2026-11-08T14:00:00Z,10,Sunderland AFC,Chelsea FC,1.0,0.0,FINISHED
+560637,2026-11-08T14:00:00Z,10,Ipswich Town FC,AFC Bournemouth,1.0,2.0,FINISHED
+560638,2026-11-08T14:00:00Z,10,Brighton & Hove Albion FC,Brentford FC,2.0,0.0,FINISHED
+560639,2026-11-08T16:30:00Z,10,Manchester United FC,Aston Villa FC,4.0,4.0,FINISHED
 560643,2026-11-21T12:30:00Z,11,Manchester City FC,Fulham FC,,,TIMED
 560642,2026-11-21T15:00:00Z,11,Chelsea FC,Leeds United FC,,,TIMED
 560644,2026-11-21T15:00:00Z,11,Aston Villa FC,Sunderland AFC,,,TIMED
@@ -199,36 +199,36 @@ id,date,matchday,home_team,away_team,home_score,away_score,status
 560741,2027-01-06T19:30:00Z,20,Ipswich Town FC,Coventry City FC,,,TIMED
 560733,2027-01-06T20:15:00Z,20,Leeds United FC,Manchester City FC,,,TIMED
 560734,2027-01-07T20:00:00Z,20,Manchester United FC,Newcastle United FC,,,TIMED
-560742,2027-01-16T15:00:00Z,21,AFC Bournemouth,Ipswich Town FC,,,TIMED
+560748,2027-01-16T12:30:00Z,21,Coventry City FC,Everton FC,,,TIMED
 560743,2027-01-16T15:00:00Z,21,Manchester City FC,Nottingham Forest FC,,,TIMED
 560744,2027-01-16T15:00:00Z,21,Chelsea FC,Sunderland AFC,,,TIMED
-560745,2027-01-16T15:00:00Z,21,Brentford FC,Brighton & Hove Albion FC,,,TIMED
-560746,2027-01-16T15:00:00Z,21,Aston Villa FC,Manchester United FC,,,TIMED
-560747,2027-01-16T15:00:00Z,21,Tottenham Hotspur FC,Leeds United FC,,,TIMED
-560748,2027-01-16T15:00:00Z,21,Coventry City FC,Everton FC,,,TIMED
 560749,2027-01-16T15:00:00Z,21,Liverpool FC,Crystal Palace FC,,,TIMED
 560750,2027-01-16T15:00:00Z,21,Hull City AFC,Arsenal FC,,,TIMED
 560751,2027-01-16T15:00:00Z,21,Newcastle United FC,Fulham FC,,,TIMED
+560746,2027-01-16T17:30:00Z,21,Aston Villa FC,Manchester United FC,,,TIMED
+560742,2027-01-17T14:00:00Z,21,AFC Bournemouth,Ipswich Town FC,,,TIMED
+560747,2027-01-17T16:30:00Z,21,Tottenham Hotspur FC,Leeds United FC,,,TIMED
+560745,2027-01-18T20:00:00Z,21,Brentford FC,Brighton & Hove Albion FC,,,TIMED
 560752,2027-01-23T15:00:00Z,22,Ipswich Town FC,Hull City AFC,,,TIMED
-560753,2027-01-23T15:00:00Z,22,Everton FC,Brentford FC,,,TIMED
-560754,2027-01-23T15:00:00Z,22,Sunderland AFC,Coventry City FC,,,TIMED
-560755,2027-01-23T15:00:00Z,22,Nottingham Forest FC,AFC Bournemouth,,,TIMED
-560756,2027-01-23T15:00:00Z,22,Arsenal FC,Newcastle United FC,,,TIMED
-560757,2027-01-23T15:00:00Z,22,Leeds United FC,Chelsea FC,,,TIMED
 560758,2027-01-23T15:00:00Z,22,Fulham FC,Aston Villa FC,,,TIMED
-560759,2027-01-23T15:00:00Z,22,Manchester United FC,Liverpool FC,,,TIMED
-560760,2027-01-23T15:00:00Z,22,Brighton & Hove Albion FC,Manchester City FC,,,TIMED
-560761,2027-01-23T15:00:00Z,22,Crystal Palace FC,Tottenham Hotspur FC,,,TIMED
-560762,2027-01-30T15:00:00Z,23,Tottenham Hotspur FC,Sunderland AFC,,,TIMED
-560763,2027-01-30T15:00:00Z,23,Brentford FC,Manchester United FC,,,TIMED
+560756,2027-01-23T17:30:00Z,22,Arsenal FC,Newcastle United FC,,,TIMED
+560760,2027-01-23T20:00:00Z,22,Brighton & Hove Albion FC,Manchester City FC,,,TIMED
+560753,2027-01-24T14:00:00Z,22,Everton FC,Brentford FC,,,TIMED
+560754,2027-01-24T14:00:00Z,22,Sunderland AFC,Coventry City FC,,,TIMED
+560755,2027-01-24T14:00:00Z,22,Nottingham Forest FC,AFC Bournemouth,,,TIMED
+560761,2027-01-24T14:00:00Z,22,Crystal Palace FC,Tottenham Hotspur FC,,,TIMED
+560759,2027-01-24T16:30:00Z,22,Manchester United FC,Liverpool FC,,,TIMED
+560757,2027-01-25T20:00:00Z,22,Leeds United FC,Chelsea FC,,,TIMED
+560769,2027-01-30T12:30:00Z,23,Liverpool FC,Everton FC,,,TIMED
 560764,2027-01-30T15:00:00Z,23,Newcastle United FC,Brighton & Hove Albion FC,,,TIMED
-560765,2027-01-30T15:00:00Z,23,Hull City AFC,Crystal Palace FC,,,TIMED
-560766,2027-01-30T15:00:00Z,23,Coventry City FC,Leeds United FC,,,TIMED
-560767,2027-01-30T15:00:00Z,23,AFC Bournemouth,Fulham FC,,,TIMED
-560768,2027-01-30T15:00:00Z,23,Chelsea FC,Nottingham Forest FC,,,TIMED
-560769,2027-01-30T15:00:00Z,23,Liverpool FC,Everton FC,,,TIMED
-560770,2027-01-30T15:00:00Z,23,Manchester City FC,Arsenal FC,,,TIMED
 560771,2027-01-30T15:00:00Z,23,Aston Villa FC,Ipswich Town FC,,,TIMED
+560768,2027-01-30T17:30:00Z,23,Chelsea FC,Nottingham Forest FC,,,TIMED
+560762,2027-01-31T14:00:00Z,23,Tottenham Hotspur FC,Sunderland AFC,,,TIMED
+560765,2027-01-31T14:00:00Z,23,Hull City AFC,Crystal Palace FC,,,TIMED
+560766,2027-01-31T14:00:00Z,23,Coventry City FC,Leeds United FC,,,TIMED
+560767,2027-01-31T14:00:00Z,23,AFC Bournemouth,Fulham FC,,,TIMED
+560770,2027-01-31T16:30:00Z,23,Manchester City FC,Arsenal FC,,,TIMED
+560763,2027-02-01T20:00:00Z,23,Brentford FC,Manchester United FC,,,TIMED
 560772,2027-02-06T15:00:00Z,24,Arsenal FC,Liverpool FC,,,TIMED
 560773,2027-02-06T15:00:00Z,24,Brighton & Hove Albion FC,Hull City AFC,,,TIMED
 560774,2027-02-06T15:00:00Z,24,Sunderland AFC,Aston Villa FC,,,TIMED
