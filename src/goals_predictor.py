@@ -20,7 +20,11 @@ class GoalsPredictor:
         self.feature_engineer = None
         self.model = None
         self.feature_columns = None
-        
+        # True cuando models/goals_predictor.pkl fue entrenado por src_v2/train.py
+        # (features de src_v2, guardadas en goals_features.pkl) -- ver load_model().
+        self._use_v2_features = False
+        self._fe_v2 = None
+
         if not os.path.exists(models_dir):
             os.makedirs(models_dir)
     
@@ -130,6 +134,22 @@ class GoalsPredictor:
             if os.path.exists(cols_path):
                 with open(cols_path, 'rb') as f:
                     self.feature_columns = pickle.load(f)
+
+            # goals_predictor.pkl actual lo entrena src_v2/train.py, que guarda sus
+            # columnas en goals_features.pkl (32 features de src_v2), no en
+            # goals_columns.pkl (65 columnas legacy, de un entrenamiento anterior).
+            # Con las columnas legacy el predict() lanzaba excepción y el Over/Under
+            # de Premier salía vacío en silencio. Se usan las columnas con las que
+            # el modelo realmente se entrenó (feature_names_in_), y el feature
+            # engineer que las produce.
+            v2_cols_path = f"{self.models_dir}/goals_features.pkl"
+            trained_cols = list(getattr(self.model, 'feature_names_in_', []))
+            if os.path.exists(v2_cols_path) and trained_cols:
+                with open(v2_cols_path, 'rb') as f:
+                    v2_cols = list(pickle.load(f))
+                if v2_cols == trained_cols and list(self.feature_columns or []) != trained_cols:
+                    self.feature_columns = v2_cols
+                    self._use_v2_features = True
             return True
         except Exception as e:
             print(f"Error cargando modelo: {e}")
@@ -147,13 +167,18 @@ class GoalsPredictor:
             if hasattr(match_date, 'tzinfo') and match_date.tzinfo is not None:
                 match_date = match_date.replace(tzinfo=None)
             
-            features = self.feature_engineer.create_match_features(
-                home_team, away_team, match_date
-            )
-            
+            if self._use_v2_features:
+                features = self._v2_feature_engineer().create_match_features(
+                    home_team, away_team, match_date
+                )
+            else:
+                features = self.feature_engineer.create_match_features(
+                    home_team, away_team, match_date
+                )
+
             features_df = pd.DataFrame([features])
             numeric_features = features_df[self.feature_columns].fillna(0)
-            
+
             expected_goals = self.model.predict(numeric_features)[0]
             
             # Calcular Over/Under para cada umbral usando distribución de Poisson
@@ -185,6 +210,18 @@ class GoalsPredictor:
         except Exception as e:
             return {'error': f'Error: {str(e)}'}
     
+    def _v2_feature_engineer(self):
+        """FeatureEngineer de src_v2 (el mismo que usa gradient_boosting_v2 en
+        prediction_models.py), cargado una sola vez sobre el mismo data_dir."""
+        if self._fe_v2 is None:
+            from src_v2.features.feature_engineer import FeatureEngineer as FeatureEngineerV2
+            data_dir = getattr(self.feature_engineer, 'data_dir', None) or self.data_dir
+            fe = FeatureEngineerV2(str(data_dir))
+            if not fe.load_data():
+                raise RuntimeError('No se pudieron cargar datos para las features v2 de goles')
+            self._fe_v2 = fe
+        return self._fe_v2
+
     def _calculate_over_prob(self, expected_goals: float, threshold: float) -> float:
         """
         Calcula probabilidad de Over usando aproximación de Poisson.
