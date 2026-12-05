@@ -11,12 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 from season_utils import get_current_season
+from env_utils import football_data_token
 
 class PremierLeagueDataUpdater:
     def __init__(self):
         self.api_url = "https://api.football-data.org/v4"
         self.headers = {
-            'X-Auth-Token': 'fd9ecc768e3644dfa9b30e9536031700'
+            'X-Auth-Token': football_data_token()
         }
         self.data_dir = Path("data")
         

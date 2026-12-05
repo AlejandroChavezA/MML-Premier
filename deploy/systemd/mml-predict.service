@@ -1,0 +1,21 @@
+# Ejemplo (systemd de usuario). Instalar con:
+#   mkdir -p ~/.config/systemd/user && cp deploy/systemd/mml-predict.* ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now mml-predict.timer
+#   loginctl enable-linger $USER     # para que corra sin sesión abierta
+# Ajusta WorkingDirectory si clonaste en otra ruta. Quita --send si solo quieres archivos.
+[Unit]
+Description=MML-Premier: actualizar datos y generar predicciones
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/MML-Premier
+# Si la actualización falla se sigue prediciendo con los datos anteriores ("-" ignora el error);
+# predict.py avisa en data_warnings si los datos están desactualizados.
+ExecStart=-%h/MML-Premier/.venv/bin/python scripts/update_data.py
+ExecStart=%h/MML-Premier/.venv/bin/python scripts/predict.py --league premier_league --next --strict-data
+# Liga MX: sus datos NO se actualizan en la Pi (ver README_DEPLOY.md). Activar solo si
+# publicas data/ligamx/cleaned/ al día; --strict-data evita registrar historial con datos viejos.
+#ExecStart=%h/MML-Premier/.venv/bin/python scripts/predict.py --league liga_mx --next --strict-data
+Nice=10

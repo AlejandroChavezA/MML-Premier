@@ -4,11 +4,16 @@ from bs4 import BeautifulSoup
 import time
 import os
 
+try:
+    from .env_utils import football_data_token
+except ImportError:
+    from env_utils import football_data_token
+
 class PremierLeagueDataCollector:
     def __init__(self):
         self.base_url = "https://api.football-data.org/v4"
         self.headers = {
-            'X-Auth-Token': 'fd9ecc768e3644dfa9b30e9536031700'
+            'X-Auth-Token': football_data_token()
         }
         self.data_dir = "../data"
         from season_utils import get_current_season

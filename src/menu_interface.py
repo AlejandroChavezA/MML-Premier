@@ -439,8 +439,13 @@ class PredictionMenu:
 
         return panel_predictions
 
-    def initialize(self):
-        """Inicializar todos los componentes"""
+    def initialize(self, allow_training: bool = True):
+        """Inicializar todos los componentes.
+
+        `allow_training=False` (producción, ver inference/service.py): si falta un
+        modelo entrenado se falla en vez de entrenar uno nuevo en silencio. El
+        default True conserva el comportamiento histórico del menú/run.py.
+        """
         print(" Inicializando sistema de predicción...")
         
         try:
@@ -470,6 +475,9 @@ class PredictionMenu:
             
             # Cargar modelos entrenados o entrenar nuevos
             if not self.predictor.load_models():
+                if not allow_training:
+                    raise RuntimeError("No se pudieron cargar los modelos de models/ "
+                                       "(allow_training=False: no se entrena en producción)")
                 print(" No se encontraron modelos entrenados. Entrenando nuevos modelos...")
                 features_df, targets_df = self.feature_engineer.create_training_dataset()
                 self.predictor.train_models(features_df, targets_df)
@@ -484,6 +492,9 @@ class PredictionMenu:
                 data_dir=str(data_dir)
             )
             if not self.goals_predictor.load_model():
+                if not allow_training:
+                    raise RuntimeError("No se pudo cargar models/goals_predictor.pkl "
+                                       "(allow_training=False: no se entrena en producción)")
                 print(" Entrenando modelo de goles...")
                 features_g, targets_g = self.goals_predictor.create_dataset(self.feature_engineer)
                 if features_g is not None:

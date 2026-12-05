@@ -1,3 +1,5 @@
+# Dependencias de DESARROLLO (entrenamiento, experimentos, notebooks, scraping).
+# Producción usa requirements-prod.txt (versiones exactas, sin dependencias de desarrollo).
 pandas>=1.5.0
 matplotlib>=3.6.0
 plotly>=5.15.0
@@ -13,4 +15,6 @@ rich>=13.0.0
 duckdb>=1.0.0
 pydantic>=2.0.0
 xgboost>=2.0.0
+scipy>=1.10.0
+pyyaml>=6.0
 lxml>=5.0.0

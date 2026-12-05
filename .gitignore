@@ -102,3 +102,9 @@ htmlcov/
 *.tmp
 tmp/
 temp/
+
+# Producción / inferencia (scripts/predict.py, scripts/release_models.py, scripts/install_models.py)
+outputs/
+logs/
+release/
+models_backup/

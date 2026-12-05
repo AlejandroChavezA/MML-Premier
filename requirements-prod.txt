@@ -1,0 +1,35 @@
+# Dependencias MÍNIMAS de producción (inferencia + actualización de datos Premier).
+# Versiones EXACTAS con las que se serializaron los modelos (ver models/MANIFEST.json):
+# scikit-learn y xgboost deben coincidir exacto o scripts/predict.py se niega a correr.
+# Todas tienen wheel binario para Linux aarch64 + CPython 3.13 (verificado en PyPI):
+# no se compila nada en la Raspberry Pi.
+#
+# Desarrollo (entrenamiento, notebooks, scraping, visualización): requirements.txt
+#
+# Para actualizar una versión: cambiarla en desarrollo, reentrenar/re-serializar,
+# publicar con scripts/release_models.py y actualizar este archivo en el mismo commit.
+
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+xgboost==3.4.0
+pydantic==2.13.4
+PyYAML==6.0.3
+requests==2.34.2
+
+# Dependencias transitivas, fijadas para instalaciones reproducibles
+joblib==1.5.3
+threadpoolctl==3.6.0
+narwhals==2.22.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+tzdata==2026.2
+pydantic_core==2.46.4
+annotated-types==0.8.0
+typing_extensions==4.15.0
+typing-inspection==0.4.3
+urllib3==2.7.0
+certifi==2026.5.20
+idna==3.18
+charset-normalizer==3.4.7

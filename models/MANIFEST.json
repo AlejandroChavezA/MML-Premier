@@ -1,0 +1,136 @@
+{
+  "version": "2026.12.04-baseline",
+  "created_at": "2026-12-04T22:53:14",
+  "git_commit": "5f2d28c",
+  "python": "3.14.0",
+  "libraries": {
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1"
+  },
+  "notes": "Primera versión publicada: modelos en producción al 2026-12-04 (Premier gradient_boosting_v2 entrenado 2026-07-15; Liga MX ensemble 2026-10-18). Sin reentrenar.",
+  "artifacts": {
+    "models/winner_predictor.pkl": {
+      "league": "premier_league",
+      "description": "gradient_boosting_v2 (modelo por defecto) - GradientBoostingClassifier",
+      "sha256": "46ee4537c25ab09c62d0c7e70db4dc79f353a7ad89b5af1a5df40d2e72d86385",
+      "bytes": 462252,
+      "modified": "2026-07-15T22:35:46",
+      "sklearn_version": "1.9.0"
+    },
+    "models/winner_features.pkl": {
+      "league": "premier_league",
+      "description": "columnas (32) de gradient_boosting_v2",
+      "sha256": "752388ead35ebd892fe0af913fcd23c6fdd9c3cf0ec3974cb4fc3c668c51a211",
+      "bytes": 538,
+      "modified": "2026-07-15T22:35:46"
+    },
+    "models/random_forest.pkl": {
+      "league": "premier_league",
+      "description": "random_forest - RandomForestClassifier",
+      "sha256": "755cd74d12266e5b8996a3f8ae1b185ae3988209909e67a09857d54266c46022",
+      "bytes": 5159927,
+      "modified": "2026-07-15T22:34:48",
+      "sklearn_version": "1.9.0"
+    },
+    "models/gradient_boosting.pkl": {
+      "league": "premier_league",
+      "description": "gradient_boosting - GradientBoostingClassifier",
+      "sha256": "acf850e508b7335c48da1d2498d3e81153c6f949eb09018d99504688a23e6d11",
+      "bytes": 6751239,
+      "modified": "2026-07-15T22:35:20",
+      "sklearn_version": "1.9.0"
+    },
+    "models/logistic_regression.pkl": {
+      "league": "premier_league",
+      "description": "logistic_regression - LogisticRegression",
+      "sha256": "7697ba5e011fbe02f46c3abd5c6ee02be88a288c18cf8f0380d93c2af2f56e35",
+      "bytes": 2264,
+      "modified": "2026-07-15T22:35:21",
+      "sklearn_version": "1.9.0"
+    },
+    "models/scaler.pkl": {
+      "league": "premier_league",
+      "description": "StandardScaler de logistic_regression",
+      "sha256": "6ed5fcbb1890d00e5a517ec82f71893558d24765954f09715c2faccd1adbf8b7",
+      "bytes": 3623,
+      "modified": "2026-07-15T22:35:21",
+      "sklearn_version": "1.9.0"
+    },
+    "models/feature_columns.pkl": {
+      "league": "premier_league",
+      "description": "columnas (65) de los modelos legacy",
+      "sha256": "be8739768e25eed941a80ea36f551c6651ada5b8af346b9b726f2e160b09d608",
+      "bytes": 1553,
+      "modified": "2026-07-15T22:35:21"
+    },
+    "models/performance.pkl": {
+      "league": "premier_league",
+      "description": "métricas offline (fallback de selección de modelo)",
+      "sha256": "c3f329df60b65288c1d348f56db28df944e00e373a2a898d92a37303c4b70b0b",
+      "bytes": 1486,
+      "modified": "2026-07-15T22:35:21"
+    },
+    "models/goals_predictor.pkl": {
+      "league": "premier_league",
+      "description": "Over/Under - RandomForestRegressor de goles",
+      "sha256": "49ce23348d701f3c9a5731963a78836861fbf231f768f9f90fbffecffac5de91",
+      "bytes": 926705,
+      "modified": "2026-07-15T22:35:46",
+      "sklearn_version": "1.9.0"
+    },
+    "models/goals_columns.pkl": {
+      "league": "premier_league",
+      "description": "columnas legacy del modelo de goles",
+      "sha256": "be8739768e25eed941a80ea36f551c6651ada5b8af346b9b726f2e160b09d608",
+      "bytes": 1553,
+      "modified": "2026-04-04T18:51:38"
+    },
+    "models/goals_features.pkl": {
+      "league": "premier_league",
+      "description": "columnas (32) con las que se entrenó goals_predictor.pkl",
+      "sha256": "752388ead35ebd892fe0af913fcd23c6fdd9c3cf0ec3974cb4fc3c668c51a211",
+      "bytes": 538,
+      "modified": "2026-07-15T22:35:46"
+    },
+    "models/liga_mx/outcome_xgb.pkl": {
+      "league": "liga_mx",
+      "description": "1X2 - XGBClassifier calibrado (isotónico)",
+      "sha256": "fe3a0d63500b47d7551eea049c1bb13f4ace38faa32173fda08a3a0346a6f406",
+      "bytes": 3503832,
+      "modified": "2026-10-18T11:51:55",
+      "sklearn_version": "1.9.0"
+    },
+    "models/liga_mx/outcome_xgb_features.pkl": {
+      "league": "liga_mx",
+      "description": "columnas (35) de outcome_xgb",
+      "sha256": "6d448e30a085b993e175455d80c7968f15cc325093018efd65a5d110f23e081c",
+      "bytes": 571,
+      "modified": "2026-10-18T11:51:55"
+    },
+    "models/liga_mx/goals_glm.pkl": {
+      "league": "liga_mx",
+      "description": "Over/Under - PoissonRegressor",
+      "sha256": "7cf288e8517c49e0758ca3c020a49e5aed867e1618247320480202e71a2db5e1",
+      "bytes": 1755,
+      "modified": "2026-10-18T11:51:55",
+      "sklearn_version": "1.9.0"
+    },
+    "models/liga_mx/goals_glm_features.pkl": {
+      "league": "liga_mx",
+      "description": "columnas de goals_glm",
+      "sha256": "6d448e30a085b993e175455d80c7968f15cc325093018efd65a5d110f23e081c",
+      "bytes": 571,
+      "modified": "2026-10-18T11:51:55"
+    },
+    "models/liga_mx/dixon_coles.json": {
+      "league": "liga_mx",
+      "description": "marcador - parámetros Dixon-Coles",
+      "sha256": "9854038854d010bafff9f46a98158092afbad8ea66035402a5338b67f763060d",
+      "bytes": 4349,
+      "modified": "2026-10-18T11:51:55"
+    }
+  }
+}

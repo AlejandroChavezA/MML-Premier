@@ -12,16 +12,17 @@ import time
 import urllib.request
 import urllib.error
 
+from env_utils import football_data_token
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CACHE_PATH = os.path.join(DATA_DIR, "championship_seeds.json")
-API_TOKEN = "fd9ecc768e3644dfa9b30e9536031700"
 ELC_ID = 2016
 SEASONS = [2023, 2024, 2025]
 
 
 def _fetch_standings(season: int) -> dict:
     url = f"https://api.football-data.org/v4/competitions/{ELC_ID}/standings?season={season}"
-    req = urllib.request.Request(url, headers={"X-Auth-Token": API_TOKEN})
+    req = urllib.request.Request(url, headers={"X-Auth-Token": football_data_token()})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
