@@ -231,8 +231,8 @@ class GoalsPredictor:
         
         lamb = max(0.1, expected_goals)
         
-        # P(Over) = 1 - P(0) - P(1) - ... - P(threshold-1)
-        k = int(threshold)
+        # P(Over) = 1 - P(0) - P(1) - ... - P(floor(threshold))
+        k = int(threshold) + 1  # over N.5 = P(goles >= N+1): suma P(0..N)
         over_prob = 0.0
         
         for i in range(k):

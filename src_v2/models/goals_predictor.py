@@ -145,7 +145,7 @@ class GoalsPredictor:
     def _poisson_over(self, lamb: float, threshold: float) -> float:
         """Calcular P(Over) usando Poisson"""
         lamb = max(0.1, lamb)
-        k = int(threshold)
+        k = int(threshold) + 1  # over N.5 = P(goles >= N+1): suma P(0..N)
         
         prob_under = sum(
             exp(-lamb) * (lamb ** i) / factorial(i)

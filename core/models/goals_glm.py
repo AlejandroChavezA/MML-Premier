@@ -23,7 +23,7 @@ THRESHOLDS = [0.5, 1.5, 2.5, 3.5]
 
 def _poisson_over(lamb: float, threshold: float) -> float:
     lamb = max(0.1, lamb)
-    k = int(threshold)
+    k = int(threshold) + 1  # over N.5 = P(goles >= N+1): suma P(0..N)
     prob_under = sum(exp(-lamb) * (lamb ** i) / factorial(i) for i in range(k))
     return 1 - prob_under
 
