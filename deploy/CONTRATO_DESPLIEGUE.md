@@ -13,6 +13,14 @@ Por dentro cada quien usa el lenguaje, los modelos y la estructura que quiera.
 > **Resumen:** cada proyecto entrega una imagen Docker arm64 con `check` / `update` / `predict`,
 > códigos de salida comunes y su salida en `/outputs`. En la Pi todos usan el comando `mml`
 > (§9) y nada se instala fuera de Docker.
+>
+> **Por fases (decidido 2026-12-17):**
+> 1. **Ahora, cada repo por separado:** cada proyecto cumple §2–§8 por su cuenta y se prueba en la
+>    Pi con `docker run` directo (sin `mml-infra`). Lo único que no se pospone es lo que comparte el
+>    panel desde el primer envío (§7–§8): un usuario del panel por proyecto, nada de
+>    `IMPORT_API_SECRET`, códigos de equipo estables y `gameDate` con zona horaria.
+> 2. **Después, la integración:** `mml-infra`, el comando `mml`, horarios y candado (§9) y el
+>    Anexo B se definen cuando haya dos o tres proyectos listos, sin tocar sus repos.
 
 Palabras clave: **DEBE** = obligatorio para entrar a la Pi. **DEBERÍA** = recomendado; si no se
 cumple, avisar al resto al dar de alta el proyecto y explicar por qué.
