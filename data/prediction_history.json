@@ -8799,5 +8799,1655 @@
     "actual_goals": null,
     "home_score": null,
     "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.936465",
+    "league": "premier_league",
+    "home_team": "Brentford FC",
+    "away_team": "Newcastle United FC",
+    "match_date": "2026-12-19",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.5130350885230212,
+    "argument_signals": {
+      "points_diff": 3.0,
+      "position_diff": 5.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.6,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9243151031243637,
+        "under_prob": 0.07568489687563629,
+        "prediction": "OVER",
+        "confidence": 0.9243151031243637,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.728959014451753,
+        "under_prob": 0.27104098554824696,
+        "prediction": "OVER",
+        "confidence": 0.728959014451753,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.4768347270647255,
+        "under_prob": 0.5231652729352745,
+        "prediction": "UNDER",
+        "confidence": 0.5231652729352745,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.25990895245374435,
+        "under_prob": 0.7400910475462557,
+        "prediction": "UNDER",
+        "confidence": 0.7400910475462557,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "U",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.948154",
+    "league": "premier_league",
+    "home_team": "Leeds United FC",
+    "away_team": "Fulham FC",
+    "match_date": "2026-12-19",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.6183730115154502,
+    "argument_signals": {
+      "points_diff": 11.0,
+      "position_diff": 9.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9367043850866221,
+        "under_prob": 0.06329561491337787,
+        "prediction": "OVER",
+        "confidence": 0.9367043850866221,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7620123345963209,
+        "under_prob": 0.2379876654036791,
+        "prediction": "OVER",
+        "confidence": 0.7620123345963209,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5209426132082764,
+        "under_prob": 0.4790573867917236,
+        "prediction": "OVER",
+        "confidence": 0.5209426132082764,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.29916335304922725,
+        "under_prob": 0.7008366469507727,
+        "prediction": "UNDER",
+        "confidence": 0.7008366469507727,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.958489",
+    "league": "premier_league",
+    "home_team": "Manchester City FC",
+    "away_team": "Hull City AFC",
+    "match_date": "2026-12-19",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.5984414596616751,
+    "argument_signals": {
+      "points_diff": 4.0,
+      "position_diff": 4.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 2.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9597248205818941,
+        "under_prob": 0.04027517941810588,
+        "prediction": "OVER",
+        "confidence": 0.9597248205818941,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8303601430120832,
+        "under_prob": 0.16963985698791684,
+        "prediction": "OVER",
+        "confidence": 0.8303601430120832,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6225991839731547,
+        "under_prob": 0.3774008160268453,
+        "prediction": "OVER",
+        "confidence": 0.6225991839731547,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.40015507268689454,
+        "under_prob": 0.5998449273131055,
+        "prediction": "UNDER",
+        "confidence": 0.5998449273131055,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.967531",
+    "league": "premier_league",
+    "home_team": "AFC Bournemouth",
+    "away_team": "Coventry City FC",
+    "match_date": "2026-12-19",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.5900505728978179,
+    "argument_signals": {
+      "points_diff": 7.0,
+      "position_diff": 4.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9417526185354238,
+        "under_prob": 0.0582473814645762,
+        "prediction": "OVER",
+        "confidence": 0.9417526185354238,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.776152042968618,
+        "under_prob": 0.22384795703138205,
+        "prediction": "OVER",
+        "confidence": 0.776152042968618,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5407461763140347,
+        "under_prob": 0.45925382368596535,
+        "prediction": "OVER",
+        "confidence": 0.5407461763140347,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3176554780451356,
+        "under_prob": 0.6823445219548644,
+        "prediction": "UNDER",
+        "confidence": 0.6823445219548644,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.975820",
+    "league": "premier_league",
+    "home_team": "Liverpool FC",
+    "away_team": "Tottenham Hotspur FC",
+    "match_date": "2026-12-19",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.3700764221434864,
+    "argument_signals": {
+      "points_diff": 6.0,
+      "position_diff": 8.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 3.0,
+      "h2h_home_win_rate": 0.8,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.8940876692517985,
+        "under_prob": 0.1059123307482015,
+        "prediction": "OVER",
+        "confidence": 0.8940876692517985,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.656299278188733,
+        "under_prob": 0.343700721811267,
+        "prediction": "OVER",
+        "confidence": 0.656299278188733,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.3893647365498145,
+        "under_prob": 0.6106352634501855,
+        "prediction": "UNDER",
+        "confidence": 0.6106352634501855,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.18959594435765148,
+        "under_prob": 0.8104040556423485,
+        "prediction": "UNDER",
+        "confidence": 0.8104040556423485,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "U",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.983717",
+    "league": "premier_league",
+    "home_team": "Brighton & Hove Albion FC",
+    "away_team": "Ipswich Town FC",
+    "match_date": "2026-12-20",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.6647170384079804,
+    "argument_signals": {
+      "points_diff": 15.0,
+      "position_diff": 15.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9518946179776474,
+        "under_prob": 0.048105382022352594,
+        "prediction": "OVER",
+        "confidence": 0.9518946179776474,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8059255124990625,
+        "under_prob": 0.19407448750093748,
+        "prediction": "OVER",
+        "confidence": 0.8059255124990625,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5844640163163923,
+        "under_prob": 0.41553598368360767,
+        "prediction": "OVER",
+        "confidence": 0.5844640163163923,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.36046595804845194,
+        "under_prob": 0.6395340419515481,
+        "prediction": "UNDER",
+        "confidence": 0.6395340419515481,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.991003",
+    "league": "premier_league",
+    "home_team": "Nottingham Forest FC",
+    "away_team": "Everton FC",
+    "match_date": "2026-12-20",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.36974585456179837,
+    "argument_signals": {
+      "points_diff": -3.0,
+      "position_diff": -1.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9377172552112778,
+        "under_prob": 0.0622827447887222,
+        "prediction": "OVER",
+        "confidence": 0.9377172552112778,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7648159422455485,
+        "under_prob": 0.2351840577544515,
+        "prediction": "OVER",
+        "confidence": 0.7648159422455485,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.524822793848801,
+        "under_prob": 0.47517720615119896,
+        "prediction": "OVER",
+        "confidence": 0.524822793848801,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3027434651286872,
+        "under_prob": 0.6972565348713128,
+        "prediction": "UNDER",
+        "confidence": 0.6972565348713128,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:10.997853",
+    "league": "premier_league",
+    "home_team": "Sunderland AFC",
+    "away_team": "Crystal Palace FC",
+    "match_date": "2026-12-20",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.48965210985742813,
+    "argument_signals": {
+      "points_diff": 2.0,
+      "position_diff": 3.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9548956629890037,
+        "under_prob": 0.045104337010996254,
+        "prediction": "OVER",
+        "confidence": 0.9548956629890037,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8151273865975533,
+        "under_prob": 0.18487261340244665,
+        "prediction": "OVER",
+        "confidence": 0.8151273865975533,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.598572035382943,
+        "under_prob": 0.401427964617057,
+        "prediction": "OVER",
+        "confidence": 0.598572035382943,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3748864640432278,
+        "under_prob": 0.6251135359567722,
+        "prediction": "UNDER",
+        "confidence": 0.6251135359567722,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:11.005398",
+    "league": "premier_league",
+    "home_team": "Arsenal FC",
+    "away_team": "Manchester United FC",
+    "match_date": "2026-12-20",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.7116835245697755,
+    "argument_signals": {
+      "points_diff": 23.0,
+      "position_diff": 18.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.6,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9628419635143775,
+        "under_prob": 0.03715803648562255,
+        "prediction": "OVER",
+        "confidence": 0.9628419635143775,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8404963338821219,
+        "under_prob": 0.15950366611787814,
+        "prediction": "OVER",
+        "confidence": 0.8404963338821219,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6390802405438107,
+        "under_prob": 0.36091975945618926,
+        "prediction": "OVER",
+        "confidence": 0.6390802405438107,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.41802102887924375,
+        "under_prob": 0.5819789711207562,
+        "prediction": "UNDER",
+        "confidence": 0.5819789711207562,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-19T01:26:11.013823",
+    "league": "premier_league",
+    "home_team": "Chelsea FC",
+    "away_team": "Aston Villa FC",
+    "match_date": "2026-12-21",
+    "matchday": 16,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.5120872702197197,
+    "argument_signals": {
+      "points_diff": 1.0,
+      "position_diff": 1.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.4,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9576487436186188,
+        "under_prob": 0.04235125638138115,
+        "prediction": "OVER",
+        "confidence": 0.9576487436186188,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8237443541771062,
+        "under_prob": 0.17625564582289377,
+        "prediction": "OVER",
+        "confidence": 0.8237443541771062,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6120577710184185,
+        "under_prob": 0.3879422289815815,
+        "prediction": "OVER",
+        "confidence": 0.6120577710184185,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.38895724545537447,
+        "under_prob": 0.6110427545446255,
+        "prediction": "UNDER",
+        "confidence": 0.6110427545446255,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.212074",
+    "league": "premier_league",
+    "home_team": "Aston Villa FC",
+    "away_team": "Leeds United FC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.5628988725213552,
+    "argument_signals": {
+      "points_diff": -2.0,
+      "position_diff": -2.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -2.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9556345241738445,
+        "under_prob": 0.044365475826155465,
+        "prediction": "OVER",
+        "confidence": 0.9556345241738445,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8174230375674854,
+        "under_prob": 0.18257696243251464,
+        "prediction": "OVER",
+        "confidence": 0.8174230375674854,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6021383519620391,
+        "under_prob": 0.39786164803796087,
+        "prediction": "OVER",
+        "confidence": 0.6021383519620391,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3785800115556043,
+        "under_prob": 0.6214199884443957,
+        "prediction": "UNDER",
+        "confidence": 0.6214199884443957,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.220737",
+    "league": "premier_league",
+    "home_team": "Everton FC",
+    "away_team": "Sunderland AFC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.4321182413990567,
+    "argument_signals": {
+      "points_diff": 4.0,
+      "position_diff": 2.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9394050305098501,
+        "under_prob": 0.060594969490149864,
+        "prediction": "OVER",
+        "confidence": 0.9394050305098501,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7695244036579311,
+        "under_prob": 0.23047559634206893,
+        "prediction": "OVER",
+        "confidence": 0.7695244036579311,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5313905484680848,
+        "under_prob": 0.46860945153191524,
+        "prediction": "OVER",
+        "confidence": 0.5313905484680848,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.30885101570543316,
+        "under_prob": 0.6911489842945668,
+        "prediction": "UNDER",
+        "confidence": 0.6911489842945668,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.229270",
+    "league": "premier_league",
+    "home_team": "Fulham FC",
+    "away_team": "Brighton & Hove Albion FC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.5188373294951979,
+    "argument_signals": {
+      "points_diff": -17.0,
+      "position_diff": -14.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.6,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9290606083546052,
+        "under_prob": 0.07093939164539476,
+        "prediction": "OVER",
+        "confidence": 0.9290606083546052,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7413599860063055,
+        "under_prob": 0.2586400139936945,
+        "prediction": "OVER",
+        "confidence": 0.7413599860063055,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.49303868797452166,
+        "under_prob": 0.5069613120254783,
+        "prediction": "UNDER",
+        "confidence": 0.5069613120254783,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.2740251465000685,
+        "under_prob": 0.7259748534999315,
+        "prediction": "UNDER",
+        "confidence": 0.7259748534999315,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "U",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.236759",
+    "league": "premier_league",
+    "home_team": "Tottenham Hotspur FC",
+    "away_team": "AFC Bournemouth",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.38783062471853286,
+    "argument_signals": {
+      "points_diff": -3.0,
+      "position_diff": -1.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -1.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9387966467798604,
+        "under_prob": 0.06120335322013959,
+        "prediction": "OVER",
+        "confidence": 0.9387966467798604,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7678218174337661,
+        "under_prob": 0.2321781825662339,
+        "prediction": "OVER",
+        "confidence": 0.7678218174337661,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5290081680836937,
+        "under_prob": 0.47099183191630634,
+        "prediction": "OVER",
+        "confidence": 0.5290081680836937,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.30662861535840946,
+        "under_prob": 0.6933713846415905,
+        "prediction": "UNDER",
+        "confidence": 0.6933713846415905,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.243896",
+    "league": "premier_league",
+    "home_team": "Ipswich Town FC",
+    "away_team": "Brentford FC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.6002286524474466,
+    "argument_signals": {
+      "points_diff": -13.0,
+      "position_diff": -13.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -1.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9458227267172734,
+        "under_prob": 0.05417727328272659,
+        "prediction": "OVER",
+        "confidence": 0.9458227267172734,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.78786922395343,
+        "under_prob": 0.21213077604657005,
+        "prediction": "OVER",
+        "confidence": 0.78786922395343,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5576129972772704,
+        "under_prob": 0.44238700272272957,
+        "prediction": "OVER",
+        "confidence": 0.5576129972772704,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3338427991052587,
+        "under_prob": 0.6661572008947413,
+        "prediction": "UNDER",
+        "confidence": 0.6661572008947413,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.250868",
+    "league": "premier_league",
+    "home_team": "Hull City AFC",
+    "away_team": "Liverpool FC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.37059791961166305,
+    "argument_signals": {
+      "points_diff": -5.0,
+      "position_diff": -5.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9662409887537791,
+        "under_prob": 0.03375901124622094,
+        "prediction": "OVER",
+        "confidence": 0.9662409887537791,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8518483125370817,
+        "under_prob": 0.1481516874629183,
+        "prediction": "OVER",
+        "confidence": 0.8518483125370817,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6580380691537981,
+        "under_prob": 0.34196193084620186,
+        "prediction": "OVER",
+        "confidence": 0.6580380691537981,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.43912888905248904,
+        "under_prob": 0.560871110947511,
+        "prediction": "UNDER",
+        "confidence": 0.560871110947511,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.257444",
+    "league": "premier_league",
+    "home_team": "Newcastle United FC",
+    "away_team": "Manchester City FC",
+    "match_date": "2026-12-26",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "EMPATE",
+    "1x2_correct": null,
+    "confidence": 0.3905776509627963,
+    "argument_signals": {
+      "points_diff": -6.0,
+      "position_diff": -6.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9354421213171905,
+        "under_prob": 0.06455787868280949,
+        "prediction": "OVER",
+        "confidence": 0.9354421213171905,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7585410667197856,
+        "under_prob": 0.2414589332802144,
+        "prediction": "OVER",
+        "confidence": 0.7585410667197856,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5161695409186515,
+        "under_prob": 0.4838304590813485,
+        "prediction": "OVER",
+        "confidence": 0.5161695409186515,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.29478794560496824,
+        "under_prob": 0.7052120543950318,
+        "prediction": "UNDER",
+        "confidence": 0.7052120543950318,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.264278",
+    "league": "premier_league",
+    "home_team": "Coventry City FC",
+    "away_team": "Chelsea FC",
+    "match_date": "2026-12-27",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.44582474460408744,
+    "argument_signals": {
+      "points_diff": -7.0,
+      "position_diff": -5.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 2.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9726095429847588,
+        "under_prob": 0.027390457015241232,
+        "prediction": "OVER",
+        "confidence": 0.9726095429847588,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8740707137267384,
+        "under_prob": 0.1259292862732616,
+        "prediction": "OVER",
+        "confidence": 0.8740707137267384,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6968210083615028,
+        "under_prob": 0.30317899163849715,
+        "prediction": "OVER",
+        "confidence": 0.6968210083615028,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.4842654889543778,
+        "under_prob": 0.5157345110456222,
+        "prediction": "UNDER",
+        "confidence": 0.5157345110456222,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.271660",
+    "league": "premier_league",
+    "home_team": "Manchester United FC",
+    "away_team": "Nottingham Forest FC",
+    "match_date": "2026-12-27",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.4146388386096476,
+    "argument_signals": {
+      "points_diff": -7.0,
+      "position_diff": -7.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9514766850202331,
+        "under_prob": 0.04852331497976692,
+        "prediction": "OVER",
+        "confidence": 0.9514766850202331,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.804659163179577,
+        "under_prob": 0.19534083682042302,
+        "prediction": "OVER",
+        "confidence": 0.804659163179577,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5825454769194809,
+        "under_prob": 0.4174545230805191,
+        "prediction": "OVER",
+        "confidence": 0.5825454769194809,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3585282115615942,
+        "under_prob": 0.6414717884384058,
+        "prediction": "UNDER",
+        "confidence": 0.6414717884384058,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-25T02:52:19.277906",
+    "league": "premier_league",
+    "home_team": "Crystal Palace FC",
+    "away_team": "Arsenal FC",
+    "match_date": "2026-12-27",
+    "matchday": 17,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.635301079070099,
+    "argument_signals": {
+      "points_diff": -25.0,
+      "position_diff": -17.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9602172963161119,
+        "under_prob": 0.03978270368388814,
+        "prediction": "OVER",
+        "confidence": 0.9602172963161119,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8319450081568364,
+        "under_prob": 0.16805499184316364,
+        "prediction": "OVER",
+        "confidence": 0.8319450081568364,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6251493609786387,
+        "under_prob": 0.3748506390213613,
+        "prediction": "OVER",
+        "confidence": 0.6251493609786387,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.4028907042543375,
+        "under_prob": 0.5971092957456625,
+        "prediction": "UNDER",
+        "confidence": 0.5971092957456625,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.543668",
+    "league": "premier_league",
+    "home_team": "Hull City AFC",
+    "away_team": "Leeds United FC",
+    "match_date": "2026-12-29",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.44374218145064187,
+    "argument_signals": {
+      "points_diff": -2.0,
+      "position_diff": -3.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9286235443007281,
+        "under_prob": 0.07137645569927187,
+        "prediction": "OVER",
+        "confidence": 0.9286235443007281,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7402048890132766,
+        "under_prob": 0.25979511098672337,
+        "prediction": "OVER",
+        "confidence": 0.7402048890132766,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.49151231025937225,
+        "under_prob": 0.5084876897406277,
+        "prediction": "UNDER",
+        "confidence": 0.5084876897406277,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.2726804802125664,
+        "under_prob": 0.7273195197874336,
+        "prediction": "UNDER",
+        "confidence": 0.7273195197874336,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "U",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.558871",
+    "league": "premier_league",
+    "home_team": "Tottenham Hotspur FC",
+    "away_team": "Brighton & Hove Albion FC",
+    "match_date": "2026-12-29",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.4402589736378899,
+    "argument_signals": {
+      "points_diff": -10.0,
+      "position_diff": -8.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9436709679652784,
+        "under_prob": 0.056329032034721616,
+        "prediction": "OVER",
+        "confidence": 0.9436709679652784,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7816379606787346,
+        "under_prob": 0.2183620393212654,
+        "prediction": "OVER",
+        "confidence": 0.7816379606787346,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5485903251882331,
+        "under_prob": 0.45140967481176686,
+        "prediction": "OVER",
+        "confidence": 0.5485903251882331,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3251329719932422,
+        "under_prob": 0.6748670280067578,
+        "prediction": "UNDER",
+        "confidence": 0.6748670280067578,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.569815",
+    "league": "premier_league",
+    "home_team": "Everton FC",
+    "away_team": "Manchester City FC",
+    "match_date": "2026-12-29",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.5048217103580905,
+    "argument_signals": {
+      "points_diff": -16.0,
+      "position_diff": -12.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9364478604968687,
+        "under_prob": 0.06355213950313132,
+        "prediction": "OVER",
+        "confidence": 0.9364478604968687,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7613048614392457,
+        "under_prob": 0.2386951385607543,
+        "prediction": "OVER",
+        "confidence": 0.7613048614392457,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5199670374200626,
+        "under_prob": 0.48003296257993744,
+        "prediction": "OVER",
+        "confidence": 0.5199670374200626,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.2982665008463202,
+        "under_prob": 0.7017334991536798,
+        "prediction": "UNDER",
+        "confidence": 0.7017334991536798,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.578797",
+    "league": "premier_league",
+    "home_team": "Fulham FC",
+    "away_team": "Arsenal FC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.6304913061289672,
+    "argument_signals": {
+      "points_diff": -25.0,
+      "position_diff": -17.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9548166676343537,
+        "under_prob": 0.04518333236564631,
+        "prediction": "OVER",
+        "confidence": 0.9548166676343537,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8148826667550559,
+        "under_prob": 0.18511733324494406,
+        "prediction": "OVER",
+        "confidence": 0.8148826667550559,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5981929763663114,
+        "under_prob": 0.4018070236336886,
+        "prediction": "OVER",
+        "confidence": 0.5981929763663114,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3744950348332825,
+        "under_prob": 0.6255049651667175,
+        "prediction": "UNDER",
+        "confidence": 0.6255049651667175,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.587467",
+    "league": "premier_league",
+    "home_team": "Coventry City FC",
+    "away_team": "Brentford FC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.46936596632331307,
+    "argument_signals": {
+      "points_diff": -10.0,
+      "position_diff": -9.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -1.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9599884294084947,
+        "under_prob": 0.040011570591505285,
+        "prediction": "OVER",
+        "confidence": 0.9599884294084947,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.8312077243813173,
+        "under_prob": 0.1687922756186827,
+        "prediction": "OVER",
+        "confidence": 0.8312077243813173,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.6239617984888469,
+        "under_prob": 0.3760382015111531,
+        "prediction": "OVER",
+        "confidence": 0.6239617984888469,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.4016154783628979,
+        "under_prob": 0.5983845216371021,
+        "prediction": "UNDER",
+        "confidence": 0.5983845216371021,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.595411",
+    "league": "premier_league",
+    "home_team": "Newcastle United FC",
+    "away_team": "Nottingham Forest FC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.3779873239001784,
+    "argument_signals": {
+      "points_diff": 7.0,
+      "position_diff": 3.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.8,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9350821907697099,
+        "under_prob": 0.06491780923029011,
+        "prediction": "OVER",
+        "confidence": 0.9350821907697099,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7575557890158812,
+        "under_prob": 0.24244421098411884,
+        "prediction": "OVER",
+        "confidence": 0.7575557890158812,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5148209856288556,
+        "under_prob": 0.4851790143711444,
+        "prediction": "OVER",
+        "confidence": 0.5148209856288556,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.2935574282340103,
+        "under_prob": 0.7064425717659897,
+        "prediction": "UNDER",
+        "confidence": 0.7064425717659897,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.603112",
+    "league": "premier_league",
+    "home_team": "Manchester United FC",
+    "away_team": "Sunderland AFC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "LOCAL",
+    "1x2_correct": null,
+    "confidence": 0.4223376319320104,
+    "argument_signals": {
+      "points_diff": -3.0,
+      "position_diff": -2.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -1.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9325672579489052,
+        "under_prob": 0.06743274205109484,
+        "prediction": "OVER",
+        "confidence": 0.9325672579489052,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7507264674338644,
+        "under_prob": 0.2492735325661356,
+        "prediction": "OVER",
+        "confidence": 0.7507264674338644,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5055482936760756,
+        "under_prob": 0.49445170632392443,
+        "prediction": "OVER",
+        "confidence": 0.5055482936760756,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.2851637960909664,
+        "under_prob": 0.7148362039090336,
+        "prediction": "UNDER",
+        "confidence": 0.7148362039090336,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.610377",
+    "league": "premier_league",
+    "home_team": "Crystal Palace FC",
+    "away_team": "AFC Bournemouth",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "EMPATE",
+    "1x2_correct": null,
+    "confidence": 0.5435877130628776,
+    "argument_signals": {
+      "points_diff": -10.0,
+      "position_diff": -7.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": -1.0,
+      "h2h_home_win_rate": 0.0,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9493012342838043,
+        "under_prob": 0.05069876571619569,
+        "prediction": "OVER",
+        "confidence": 0.9493012342838043,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7981249314616015,
+        "under_prob": 0.20187506853839854,
+        "prediction": "OVER",
+        "confidence": 0.7981249314616015,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5727321214775747,
+        "under_prob": 0.4272678785224253,
+        "prediction": "OVER",
+        "confidence": 0.5727321214775747,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.3487026589929978,
+        "under_prob": 0.6512973410070022,
+        "prediction": "UNDER",
+        "confidence": 0.6512973410070022,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.617683",
+    "league": "premier_league",
+    "home_team": "Aston Villa FC",
+    "away_team": "Liverpool FC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "EMPATE",
+    "1x2_correct": null,
+    "confidence": 0.45023816377771114,
+    "argument_signals": {
+      "points_diff": -2.0,
+      "position_diff": -1.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 0.0,
+      "h2h_home_win_rate": 0.2,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9386114335596892,
+        "under_prob": 0.061388566440310766,
+        "prediction": "OVER",
+        "confidence": 0.9386114335596892,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.767304694394695,
+        "under_prob": 0.23269530560530505,
+        "prediction": "OVER",
+        "confidence": 0.767304694394695,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5282862534617482,
+        "under_prob": 0.4717137465382518,
+        "prediction": "OVER",
+        "confidence": 0.5282862534617482,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.30595674331137435,
+        "under_prob": 0.6940432566886257,
+        "prediction": "UNDER",
+        "confidence": 0.6940432566886257,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
+  },
+  {
+    "timestamp": "2026-12-29T09:27:18.624511",
+    "league": "premier_league",
+    "home_team": "Ipswich Town FC",
+    "away_team": "Chelsea FC",
+    "match_date": "2026-12-30",
+    "matchday": 18,
+    "model": "gradient_boosting_v2",
+    "predicted_1x2": "VISITANTE",
+    "1x2_correct": null,
+    "confidence": 0.5049573231700953,
+    "argument_signals": {
+      "points_diff": -13.0,
+      "position_diff": -12.0,
+      "form_diff_last5_points": null,
+      "home_advantage_points": null,
+      "rest_diff": 1.0,
+      "h2h_home_win_rate": 0.5,
+      "h2h_matches_played": null
+    },
+    "over_under": {
+      "over_0.5": {
+        "over_prob": 0.9338923987579015,
+        "under_prob": 0.06610760124209847,
+        "prediction": "OVER",
+        "confidence": 0.9338923987579015,
+        "threshold": 0.5
+      },
+      "over_1.5": {
+        "over_prob": 0.7543129812316984,
+        "under_prob": 0.24568701876830157,
+        "prediction": "OVER",
+        "confidence": 0.7543129812316984,
+        "threshold": 1.5
+      },
+      "over_2.5": {
+        "over_prob": 0.5104017925550036,
+        "under_prob": 0.4895982074449964,
+        "prediction": "OVER",
+        "confidence": 0.5104017925550036,
+        "threshold": 2.5
+      },
+      "over_3.5": {
+        "over_prob": 0.28954252489794274,
+        "under_prob": 0.7104574751020573,
+        "prediction": "UNDER",
+        "confidence": 0.7104574751020573,
+        "threshold": 3.5
+      }
+    },
+    "predicted_ou_25": "O",
+    "actual_goals": null,
+    "home_score": null,
+    "away_score": null
   }
 ]

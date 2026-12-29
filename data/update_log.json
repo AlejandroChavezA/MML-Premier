@@ -308,5 +308,35 @@
     "teams_count": 20,
     "success": true,
     "last_updated": "2026-12-05T01:53:35.925490"
+  },
+  {
+    "timestamp": "2026-12-19T01:18:13.279611",
+    "season": 2026,
+    "matches_count": 380,
+    "finished_matches": 150,
+    "scheduled_matches": 230,
+    "teams_count": 20,
+    "success": true,
+    "last_updated": "2026-12-19T01:18:13.283174"
+  },
+  {
+    "timestamp": "2026-12-25T02:44:45.951367",
+    "season": 2026,
+    "matches_count": 380,
+    "finished_matches": 160,
+    "scheduled_matches": 220,
+    "teams_count": 20,
+    "success": true,
+    "last_updated": "2026-12-25T02:44:45.956205"
+  },
+  {
+    "timestamp": "2026-12-29T09:23:27.401403",
+    "season": 2026,
+    "matches_count": 380,
+    "finished_matches": 170,
+    "scheduled_matches": 210,
+    "teams_count": 20,
+    "success": true,
+    "last_updated": "2026-12-29T09:23:27.403657"
   }
 ]
