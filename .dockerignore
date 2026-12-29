@@ -1,0 +1,28 @@
+# Lista de PERMITIDOS: se ignora todo y solo entra lo que la imagen necesita.
+# Así nunca se cuela un .env*, un venv o un backup de modelos (contrato §2: sin secretos).
+*
+
+!requirements-prod.txt
+!schemas.py
+!main.py
+!update_premier_data.py
+!inference/
+!scripts/
+!src/
+!src_v2/
+!core/
+!config/
+!tests/golden.py
+!tests/golden/baseline.json
+!deploy/docker/entrypoint.sh
+!models/MANIFEST.json
+!models/*.pkl
+!models/liga_mx/
+!data/
+
+# Aun dentro de lo permitido
+**/__pycache__
+**/*.pyc
+**/.env*
+data/raw/
+data/ligamx/raw*/

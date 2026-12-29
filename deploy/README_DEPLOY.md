@@ -1,7 +1,8 @@
-# MML-Premier — Despliegue y operación (Raspberry Pi)
+# MML-Premier — Despliegue y operación (Raspberry Pi compartida, Docker)
 
 Guía **solo de producción**: generar predicciones con modelos ya entrenados.
 Entrenar/evaluar modelos se hace en desarrollo (Mac) — ver `docs/TRAINING.md`.
+Las reglas comunes a todos los proyectos de la Pi están en `deploy/CONTRATO_DESPLIEGUE.md`.
 
 ## Qué hace
 
@@ -13,125 +14,122 @@ los envía a safesports-panel):
 | Premier League | `gradient_boosting_v2` (GradientBoostingClassifier, elegido automáticamente; `random_forest`, `gradient_boosting`, `logistic_regression` disponibles con `--model`) + RandomForestRegressor de goles para Over/Under | 1X2 + probabilidades + O/U + marcador |
 | Liga MX | Ensamble `core/`: XGBoost calibrado (1X2) + Dixon-Coles (marcador, O/U) + GLM Poisson | 1X2 + probabilidades + O/U + marcador |
 
-**Producción nunca entrena**: si falta un modelo, `predict.py` se detiene (exit 2).
-Los modelos llegan como una *versión publicada* (`release/models-<version>.tar.gz`)
-y se verifican por sha256 contra `models/MANIFEST.json`.
+**Producción nunca entrena**: si falta un modelo o su hash no coincide con `models/MANIFEST.json`,
+sale con exit 2. Liga MX **no** está lista para uso real: sus datos no se actualizan en la Pi.
 
-## Archivos que necesita producción
+## La imagen
 
-- **Código** (git): `inference/`, `scripts/`, `src/`, `src_v2/`, `core/`, `config/`, `schemas.py`, `main.py` (solo para `update_data.py`), `update_premier_data.py`.
-- **Modelos** (paquete de release, no van en git): ver `models/MANIFEST.json` — 11 archivos de Premier en `models/*.pkl` y 5 de Liga MX en `models/liga_mx/`.
-- **Datos** (git): `data/cleaned/` (Premier), `data/ligamx/cleaned/` (Liga MX), `data/promoted_baseline.json`, `data/championship_seeds.json`.
-- **Estado**: `data/prediction_history.json` (historial; también define el modelo Premier por defecto cuando hay ≥30 predicciones prospectivas de un modelo).
+`ghcr.io/alejandrochaveza/mml-premier:<versión>` (linux/arm64 y linux/amd64), **privada**. Trae
+Python 3.13, `requirements-prod.txt`, el código, los modelos de una versión publicada y los datos
+semilla. No trae secretos (`.dockerignore` es una lista de permitidos).
 
-No se necesita en la Pi: `experiments/`, `notebooks/`, `models/models/`, `models/premier_league*/`, `data/ligamx/raw*`, entornos virtuales de desarrollo.
+| Comando | Qué hace |
+|---|---|
+| `check` | Valida modelos, librerías y datos, y carga los modelos. No predice. |
+| `update [--force]` | Actualiza datos Premier desde football-data.org (necesita `FOOTBALL_DATA_API_KEY`). Caché de 6 h. |
+| `predict [--send] [--strict-data] [--league liga_mx] [--matchday N] ...` | Predice lo siguiente pendiente. Mismas opciones que `scripts/predict.py`. |
+| `selftest` | Compara contra `tests/golden/baseline.json`. Solo tiene sentido **sin** volúmenes (datos semilla). |
 
-## Instalación (una vez)
+**Códigos de salida**: `0` OK · `1` error inesperado · `2` modelos inválidos/faltantes o versión de librería distinta · `3` datos (faltan, `update` falló, o viejos con `--strict-data`) · `4` error al predecir · `5` falló el envío al panel.
+La **última línea de stdout** es un resumen JSON (`project`, `command`, `status`, `exit_code`, `error`, `model_release`, `n_predictions`, `sent`, `data_warnings`, …).
 
-Requisitos: Raspberry Pi OS **64 bits** (`dpkg --print-architecture` → `arm64`), Python ≥ 3.12 (probado con 3.13), glibc ≥ 2.28.
+## Publicar una versión (en la Mac)
+
+1. Modelos: `python scripts/release_models.py --version <v> --notes "..."` y subir el paquete
+   **cifrado** como GitHub Release (una vez por versión de modelos; el repo es público, los modelos no):
+   ```bash
+   bash scripts/upload_models_release.sh <v>
+   ```
+   La clave (`MODELS_ARCHIVE_KEY`) vive en `.env.local` y en los secretos de Actions; el script la
+   genera la primera vez. Si se pierde la de `.env.local`, se genera otra (los releases viejos
+   quedan ilegibles, pero se pueden volver a subir desde `release/`).
+2. Commit + push de `models/MANIFEST.json`, `tests/golden/baseline.json` y los datos.
+3. Imagen: `gh workflow run docker.yml -f version=<etiqueta>` (ej. `2026.12.29`). El workflow verifica el
+   paquete contra el MANIFEST, construye arm64+amd64, corre `check` y `selftest` en ambas y solo
+   entonces pone la etiqueta. Ver el resultado: `gh run watch`.
+
+## En la Pi (primera vez)
+
+Requisito: Raspberry Pi OS **64 bits** con Docker (`docker --version`). Si no hay Docker, instalarlo
+es un cambio del sistema compartido: avisar al resto antes (contrato §0).
+
+La imagen es privada: la Pi necesita un token de GitHub **solo de lectura de paquetes**
+(*classic*, scope `read:packages`, en github.com → Settings → Developer settings → Personal access
+tokens). Como la cuenta de la Pi es compartida, los demás pueden verlo: que no tenga más permisos.
 
 ```bash
-sudo apt install -y python3-venv libgomp1 git
-git clone <url-del-repo> ~/MML-Premier && cd ~/MML-Premier
-bash deploy/install_pi.sh                       # crea .venv con requirements-prod.txt (solo wheels)
+echo "<token>" | docker login ghcr.io -u alejandrochaveza --password-stdin   # una vez
+IMG=ghcr.io/alejandrochaveza/mml-premier:<etiqueta>
+docker pull $IMG
+docker run --rm $IMG selftest            # debe decir "OK: predicciones idénticas" (ARM64 real)
 
-# Modelos: copiar el paquete publicado desde la Mac
-#   (en la Mac)  scp release/models-<version>.tar.gz* pi@<pi>:~/MML-Premier/release/
-.venv/bin/python scripts/install_models.py release/models-<version>.tar.gz
-
-# Verificación de comportamiento: ANTES de actualizar datos (mismos datos que el commit)
-.venv/bin/python tests/golden.py compare tests/golden/baseline.json --via service
+sudo mkdir -p /srv/mml/premier/{outputs,logs,state} /etc/mml
+sudo chown -R 1000:1000 /srv/mml/premier          # la imagen corre como uid 1000
+sudo install -m 600 -o 1000 /dev/null /etc/mml/premier.env
+nano /etc/mml/premier.env                         # variables de abajo
 ```
 
-`tests/golden.py` compara contra predicciones congeladas en la Mac. Si dice `AVISO: los
-datos no son los mismos`, los datos ya cambiaron y la comparación no aplica (no es un error del modelo).
-
-## Credenciales (`.env.local`, nunca en git)
-
-```bash
-cp .env.example .env.local && chmod 600 .env.local
-```
+`/etc/mml/premier.env`:
 
 | Variable | Para qué | ¿Obligatoria? |
 |---|---|---|
-| `FOOTBALL_DATA_API_KEY` | `update_data.py` (football-data.org) | Sí, para actualizar datos Premier |
-| `SAFESPORTS_PANEL_URL` | URL del panel (default: deploy de Vercel) | Solo con `--send` |
-| `SAFESPORTS_USER_API_KEY` **o** `IMPORT_API_SECRET` **o** `SAFESPORTS_PANEL_EMAIL`+`SAFESPORTS_PANEL_PASSWORD` | Autenticación del panel | Solo con `--send` |
+| `FOOTBALL_DATA_API_KEY` | `update` (football-data.org) | Sí, para actualizar datos |
+| `SAFESPORTS_PANEL_URL` | URL del panel de producción | Solo con `--send` |
+| `SAFESPORTS_USER_API_KEY` **o** `SAFESPORTS_PANEL_EMAIL`+`SAFESPORTS_PANEL_PASSWORD` | Usuario **propio** de Premier en el panel. **No** usar `IMPORT_API_SECRET` en la Pi (contrato §7). | Solo con `--send` |
+| `TZ` | p. ej. `America/Mexico_City` (horas de `generated_at` y logs) | No |
 
-Las variables del entorno (p. ej. inyectadas por systemd/orquestador) tienen prioridad sobre `.env.local`.
-
-## Ejecutar predicciones
+## Ejecutar
 
 ```bash
-.venv/bin/python scripts/update_data.py                 # 1) datos Premier al día (caché 6 h; --force para forzar)
-.venv/bin/python scripts/predict.py                     # 2) Premier, siguiente jornada
-.venv/bin/python scripts/predict.py --league liga_mx    #    Liga MX (fase/temporada automáticas)
+RUN="docker run --rm --env-file /etc/mml/premier.env \
+  -v /srv/mml/premier/outputs:/outputs -v /srv/mml/premier/logs:/logs -v /srv/mml/premier/state:/state $IMG"
+
+$RUN check
+$RUN update
+$RUN predict --strict-data           # sin enviar: revisar /srv/mml/premier/outputs/premier_league/latest.json
+$RUN predict --strict-data --send    # enviar al panel (solo la Pi envía, contrato §8)
 ```
 
-Opciones de `predict.py`: `--matchday N` | `--next` (default) | `--last-finished`, `--season`,
-`--phase AP|CL`, `--model <nombre>` (solo Premier), `--send`, `--format json,csv`,
-`--strict-data`, `--check`, `-v`.
+La primera ejecución copia los datos de la imagen a `/srv/mml/premier/state/data`; desde entonces se
+usan (y actualizan) los de `state/`, incluido `prediction_history.json`. Una imagen nueva **no**
+reemplaza esos datos.
 
-**Códigos de salida**: `0` OK · `2` modelos inválidos/faltantes o versión de librería distinta · `3` faltan datos (o datos viejos con `--strict-data`) · `4` error al predecir · `5` falló el envío al panel.
-
-La **última línea de stdout** es un resumen JSON (`status`, `matchday`, `model`, `model_release`,
-`outputs`, `data_warnings`, `timings_s`) para el orquestador. Los mensajes van a stderr y a `logs/`.
-
-Automatizar: `deploy/systemd/mml-predict.{service,timer}` (ejemplo diario 07:00).
-
-## Dónde quedan los resultados
+## Dónde quedan los resultados (en la Pi)
 
 ```
-outputs/<liga>/<temporada>[_<fase>]_J<n>_<timestamp>.json   # contrato schema_version 1 (ver inference/output.py)
-outputs/<liga>/<temporada>[_<fase>]_J<n>_<timestamp>.csv
-outputs/<liga>/latest.json                                   # siempre la última (escritura atómica)
-logs/predict.log      # log detallado (rotativo, 5 × 5 MB), incluye la salida del código legacy
-logs/runs.jsonl       # una línea por ejecución: estado, duración, jornada, release
+/srv/mml/premier/outputs/<liga>/latest.json                 # schema_version 1 (ver inference/output.py)
+/srv/mml/premier/outputs/<liga>/<temporada>[_<fase>]_J<n>_<timestamp>.{json,csv}
+/srv/mml/premier/logs/predict.log    # log detallado (rotativo, 5 × 5 MB)
+/srv/mml/premier/logs/runs.jsonl     # una línea por ejecución
+/srv/mml/premier/state/data/         # datos actualizados + historial
 ```
 
-Cada predicción del JSON trae `predicted_result`, `confidence`, `probabilities`, `over_under`,
-`predicted_score` y `panel` (payload soccer-v1 validado con `schemas.MatchPrediction`).
+## Actualizar o volver atrás
 
-## Actualizar datos
-
-- **Premier**: `scripts/update_data.py` (el mismo mecanismo que `python main.py`: football-data.org +
-  limpieza, rechaza actualizaciones que reduzcan los partidos terminados).
-- **Liga MX**: no hay actualización automática. Se regenera en desarrollo con `src/build_ligamx_*`
-  y se publica `data/ligamx/cleaned/` por git.
-
-`predict.py` avisa en `data_warnings` cuando hay partidos con fecha pasada sin resultado
-(datos desactualizados). Con `--strict-data` termina con exit 3 **sin** escribir historial ni enviar.
-
-## Actualizar código o modelos
-
-- **Código**: `git pull`. En la Pi, `update_data.py` y el historial modifican archivos versionados
-  (`data/cleaned/*.csv`, `data/prediction_history.json`); si `git pull` choca, conserva el historial
-  de la Pi y toma los CSV del repo (`update_data.py --force` los regenera igual).
-- **Modelos** (procedimiento controlado):
-  1. En la Mac: entrenar/evaluar (`docs/TRAINING.md`), luego `python scripts/release_models.py --notes "..."`.
-  2. Commitear `models/MANIFEST.json` (y `requirements-prod.txt` si cambió alguna versión).
-  3. Copiar `release/models-<version>.tar.gz` y `.sha256` a la Pi; `git pull`.
-  4. En la Pi: `scripts/install_models.py release/models-<version>.tar.gz` (respalda, verifica, corre `--check`; si falla, restaura solo).
-  5. Volver atrás: `scripts/install_models.py --rollback`.
-
-Si entrenas en la Mac sin publicar, la Pi no se entera: sigue con la versión instalada.
+Cambiar `IMG` a la etiqueta nueva (o a la anterior para volver atrás) y correr `check`. Las
+imágenes viejas siguen en el registro; las etiquetas no se reescriben nunca. (Con `mml-infra`
+esto será `mml deploy` / `mml rollback`, contrato §9 — todavía no existe.)
 
 ## Diagnóstico
 
 | Síntoma | Causa / solución |
 |---|---|
-| exit 2, `falta el archivo` | Modelos no instalados → `install_models.py <paquete>` |
-| exit 2, `sha256 distinto` | Archivo de modelo modificado/reentrenado sin publicar → reinstalar el paquete |
-| exit 2, `scikit-learn: instalado X` | Versión de librería ≠ la de serialización → `pip install -r requirements-prod.txt` |
-| exit 3, `Faltan datos` | `git pull` / revisar `data/cleaned/` |
-| `data_warnings: ... desactualizados` | `update_data.py --force`; revisar `FOOTBALL_DATA_API_KEY` y `logs/predict.log` |
+| exit 1, `volúmenes no escribibles` | `sudo chown -R 1000:1000 /srv/mml/premier` |
+| exit 2 | Imagen mal construida (no debería pasar: CI la prueba) → usar otra etiqueta |
+| exit 3 en `update` | Falta/expiró `FOOTBALL_DATA_API_KEY`, o la API falló; se conservan los datos anteriores |
+| `data_warnings: ... desactualizados` | Correr `update`; con `--strict-data`, `predict` sale con 3 sin enviar |
 | exit 4, `No hay jornadas pendientes` | Temporada terminada o datos sin calendario nuevo |
-| exit 5 | Credenciales/URL del panel; el detalle del POST está en `logs/predict.log` |
-| `pip` intenta compilar | No es ARM64/py3.12+, o glibc vieja → `deploy/install_pi.sh` lo diagnostica |
+| exit 5 | Credenciales/URL del panel; detalle en `logs/predict.log` |
+| `selftest` dice `AVISO: los datos no son los mismos` | Se corrió con `-v .../state:/state`; correrlo sin volúmenes |
 
-Logs detallados: `.venv/bin/python scripts/predict.py -v` o `tail -f logs/predict.log`.
+Logs: `tail -f /srv/mml/premier/logs/predict.log`, o `$RUN predict -v`.
 
-## Recursos (medidos en Mac M-series; en la Pi se espera ~2–4× más lento, sin medir aún)
+## Recursos
 
-Carga de modelos ~2 s, predicción de una jornada <1 s, memoria pico ~190–230 MB,
-entorno `.venv` ~300 MB. Holgado para 8 GB de RAM; no usa swap.
+En la Mac: carga de modelos ~1.5 s, predicción de una jornada <1 s, memoria pico ~210 MB.
+En la Pi se espera 2–4× más lento (sin medir aún). Imagen: ~400 MB descomprimida.
+
+---
+
+`deploy/install_pi.sh` y `deploy/systemd/` son de la instalación nativa anterior: **no usarlos en la
+Pi compartida** (el contrato prohíbe instalar fuera de Docker). Se conservan como referencia.

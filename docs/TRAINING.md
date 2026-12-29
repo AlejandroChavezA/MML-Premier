@@ -38,11 +38,13 @@ faltan modelos (comportamiento de desarrollo). Producción usa `allow_training=F
    ```
 3. Publicar:
    ```bash
-   python scripts/release_models.py --notes "qué cambió + métricas del holdout"
+   python scripts/release_models.py --version <v> --notes "qué cambió + métricas del holdout"
    python tests/golden.py capture tests/golden/baseline.json      # nueva referencia
-   git add models/MANIFEST.json tests/golden/baseline.json && git commit
+   bash scripts/upload_models_release.sh <v>                      # paquete cifrado -> GitHub Release
+   git add models/MANIFEST.json tests/golden/baseline.json data/ && git commit && git push
+   gh workflow run docker.yml -f version=<etiqueta>               # imagen privada arm64+amd64
    ```
-4. Copiar `release/models-<version>.tar.gz*` a la Pi e instalar (`scripts/install_models.py`).
+4. En la Pi: cambiar a la etiqueta nueva y correr `check` (ver `deploy/README_DEPLOY.md`).
 
 `release_models.py` empaqueta solo los artefactos de `inference/artifacts.py:PROD_ARTIFACTS`
 y falla si alguno fue guardado con una versión de sklearn distinta a la del entorno actual.

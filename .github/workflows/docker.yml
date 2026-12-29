@@ -1,0 +1,89 @@
+# Construye y publica la imagen de producción (contrato de despliegue §2 y §10).
+#
+#   gh workflow run docker.yml -f version=2026.12.29
+#
+# Los modelos no están en git: salen del GitHub Release "models-<versión de MANIFEST>",
+# CIFRADOS (scripts/upload_models_release.sh). Se descifran con el secreto
+# MODELS_ARCHIVE_KEY, se verifica su sha256 y que correspondan a models/MANIFEST.json del
+# commit. La imagen es privada (default de GHCR); la Pi hace docker login con un token de lectura.
+# La imagen se prueba (check + selftest en arm64 y amd64) ANTES de recibir la etiqueta final.
+name: docker
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Etiqueta inmutable de la imagen (p. ej. 2026.12.29)"
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/alejandrochaveza/mml-premier
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Etiqueta nueva (nunca se reescribe una versión)
+        run: |
+          if docker manifest inspect "$IMAGE:${{ inputs.version }}" >/dev/null 2>&1; then
+            echo "::error::$IMAGE:${{ inputs.version }} ya existe; usa otra versión"; exit 1
+          fi
+
+      - name: Modelos de la versión publicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODELS_ARCHIVE_KEY: ${{ secrets.MODELS_ARCHIVE_KEY }}
+        run: |
+          [ -n "$MODELS_ARCHIVE_KEY" ] || { echo "::error::falta el secreto MODELS_ARCHIVE_KEY"; exit 1; }
+          MODELS_RELEASE=$(jq -r .version models/MANIFEST.json)
+          echo "MODELS_RELEASE=$MODELS_RELEASE" >> "$GITHUB_ENV"
+          mkdir -p /tmp/rel && cd /tmp/rel
+          gh release download "models-$MODELS_RELEASE" -R "$GITHUB_REPOSITORY" \
+            -p "models-$MODELS_RELEASE.tar.gz.enc" -p "models-$MODELS_RELEASE.tar.gz.sha256"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:MODELS_ARCHIVE_KEY \
+            -in "models-$MODELS_RELEASE.tar.gz.enc" -out "models-$MODELS_RELEASE.tar.gz"
+          sha256sum -c "models-$MODELS_RELEASE.tar.gz.sha256"
+          mkdir x && tar -xzf "models-$MODELS_RELEASE.tar.gz" -C x
+          cmp x/models/MANIFEST.json "$GITHUB_WORKSPACE/models/MANIFEST.json" \
+            || { echo "::error::el paquete no corresponde a models/MANIFEST.json del commit"; exit 1; }
+          cp -R x/models/. "$GITHUB_WORKSPACE/models/"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Construir y subir con etiqueta temporal
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64,linux/amd64
+          push: true
+          tags: ${{ env.IMAGE }}:ci-${{ github.sha }}
+          build-args: |
+            GIT_COMMIT=${{ github.sha }}
+            MODELS_RELEASE=${{ env.MODELS_RELEASE }}
+
+      - name: Probar (check + selftest) en arm64 y amd64
+        run: |
+          set -o pipefail
+          for P in linux/arm64 linux/amd64; do
+            echo "== $P"
+            docker run --rm --platform "$P" "$IMAGE:ci-${{ github.sha }}" check | tail -1
+            docker run --rm --platform "$P" "$IMAGE:ci-${{ github.sha }}" selftest | tail -1
+          done
+
+      - name: Etiqueta final
+        run: |
+          docker buildx imagetools create -t "$IMAGE:${{ inputs.version }}" "$IMAGE:ci-${{ github.sha }}"
+          echo "Publicada $IMAGE:${{ inputs.version }} (modelos $MODELS_RELEASE, commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"

@@ -303,19 +303,18 @@ Nadie más tiene que intervenir, y un deploy solo toca el servicio de su proyect
 
 ## Anexo A — Estado de MML-Premier frente a este contrato
 
-Premier ya tiene casi todo en `inference/` + `scripts/predict.py` + `scripts/update_data.py`.
-Falta:
+Actualizado 2026-12-29. Premier cumple §2–§8 con `Dockerfile`, `deploy/docker/entrypoint.sh` y
+`.github/workflows/docker.yml` (ver `deploy/README_DEPLOY.md`):
 
-| Punto | Hoy | Qué falta |
-|---|---|---|
-| §2 Imagen | No hay Dockerfile; despliegue nativo con `deploy/install_pi.sh` | Dockerfile multi-arch (Python 3.13 + `requirements-prod.txt` + paquete de modelos) y workflow de GitHub Actions |
-| §3 Comandos | Scripts separados (`scripts/predict.py --check`, `scripts/update_data.py`) | Entrypoint que traduzca `check` / `update` / `predict` a esos scripts |
-| §4 `update` | Sale con `1` si falla | Cambiar a `3` |
-| §5.1 Resumen | Tiene `league`, `status`, `exit_code`, `duration_s`, `model_release`, … | Añadir `project` y `command`; `update_data.py` no imprime resumen en stdout (solo `runs.jsonl`) |
-| §5.2 Salida | `outputs/<liga>/latest.json`, `schema_version: 1` | Añadir `project` y `sport` |
-| §6 Rutas | Usa `outputs/`, `logs/`, `data/` dentro del repo | Symlinks a `/outputs`, `/logs`, `/state`; *seed* de `data/` y `prediction_history.json` hacia `/state` |
-| §7 Config | Lee `.env.local` y variables de entorno (las de entorno tienen prioridad) | Nada: ya cumple |
-| §7/§8 Envío | Valida con `schemas.MatchPrediction`; con email+password pide una API key nueva en cada envío. También acepta `IMPORT_API_SECRET` | Ya cumple; en la Pi configurar usuario propio, no `IMPORT_API_SECRET` |
+| Punto | Estado |
+|---|---|
+| §2 Imagen | Privada en GHCR; los modelos llegan a CI cifrados (`scripts/upload_models_release.sh`). `Dockerfile` (Python 3.13 slim, `requirements-prod.txt`, modelos verificados contra `MANIFEST.json` en la build, usuario uid 1000, sin secretos: `.dockerignore` es lista de permitidos). La construye GitHub Actions para arm64+amd64 y la prueba antes de etiquetarla. |
+| §3 Comandos | `check` / `update` / `predict`, más `selftest` (golden contra los datos semilla). |
+| §4 Códigos | `update` sale con 3 si falla; el entrypoint sale con 1 ante un comando desconocido o volúmenes no escribibles. |
+| §5 Salida | Resumen con `project`, `command`, `error`, `sent`, `n_predictions`; `latest.json` con `project` y `sport`; fechas con zona. |
+| §6 Rutas | Symlinks `/app/data → /state/data`, `/app/outputs → /outputs`, `/app/logs → /logs`; seed de `data/` (incl. `prediction_history.json`) la primera vez. |
+| §7–§8 | Ya cumplía. En la Pi: usuario propio del panel, no `IMPORT_API_SECRET`. |
+| Pendiente | Liga MX: su `gameDate` sale sin zona (solo trae el día) y sus datos no se actualizan en la Pi; no programarla todavía. |
 
 ## Anexo B — Pendiente de decidir
 

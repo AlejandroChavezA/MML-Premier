@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# OBSOLETO para la Pi compartida: el contrato (deploy/CONTRATO_DESPLIEGUE.md) prohíbe instalar fuera
+# de Docker. Usar la imagen (deploy/README_DEPLOY.md). Se conserva como referencia de la instalación nativa.
 # Instalación del entorno de PRODUCCIÓN en Raspberry Pi (ARM64, Python 3.13).
 # No usa sudo: si falta algo del sistema, lo dice y se detiene.
 #
