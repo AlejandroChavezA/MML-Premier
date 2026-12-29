@@ -30,6 +30,30 @@ def load_env_files():
 
 load_env_files()
 
+
+def _panel_game_date(match_date) -> str:
+    """gameDate para el panel, siempre en UTC explícito ("...Z").
+
+    Las fechas Premier vienen de football-data.org en UTC (`utcDate`), pero el pipeline
+    les quita la zona horaria. Mandarlas sin zona ("2026-12-19T12:30:00") hace que el
+    panel las interprete en la hora local de SU servidor: en Vercel (UTC) daba igual,
+    pero con el panel corriendo en una Mac en CST quedaban 6 h tarde (y un partido de
+    las 20:00 UTC caía al día siguiente, rompiendo la deduplicación del panel, que es
+    por día de gameDate). Naive -> se asume UTC. Fechas sin hora se dejan tal cual
+    (JS interpreta "YYYY-MM-DD" como medianoche UTC).
+    """
+    if match_date is None or match_date == '':
+        return ''
+    if isinstance(match_date, str) and len(match_date.strip()) <= 10:
+        return match_date.strip()
+    try:
+        ts = pd.Timestamp(match_date)
+    except (ValueError, TypeError):
+        return str(match_date)
+    ts = ts.tz_localize('UTC') if ts.tzinfo is None else ts.tz_convert('UTC')
+    return ts.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 # Nomenclatura corta de equipos para predicción detallada
 TEAM_CODES = {
     'Arsenal FC': 'ARS',
@@ -295,14 +319,8 @@ class PredictionMenu:
             else:
                 risk_level = 'high'
             
-            match_date = pred.get('match_date', pred.get('date', ''))
-            if hasattr(match_date, 'strftime'):
-                game_date = match_date.isoformat()
-            elif isinstance(match_date, str):
-                game_date = match_date
-            else:
-                game_date = str(match_date)
-            
+            game_date = _panel_game_date(pred.get('match_date', pred.get('date', '')))
+
             arguments = menu_actions.build_match_arguments(
                 pred['predicted_result'], confidence_pct, pred.get('raw_features', {}))
             ou = self._get_over_under_prediction(pred)
