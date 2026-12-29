@@ -3,12 +3,12 @@
 Contrato JSON (schema_version 1), pensado para un orquestador externo:
 
 {
-  "schema_version": 1,
-  "generated_at": "...", "league": "premier_league", "season": 2026, "phase": null,
+  "schema_version": 1, "project": "mml-premier", "sport": "soccer",
+  "generated_at": "<ISO 8601 con zona>", "league": "premier_league", "season": 2026, "phase": null,
   "matchday": 14, "model": "gradient_boosting_v2", "model_release": "<MANIFEST version>",
   "data_warnings": [...],
   "predictions": [
-    {"home_team", "away_team", "match_date", "status",
+    {"home_team", "away_team", "match_date" (ISO 8601 con zona; sin zona en origen = UTC), "status",
      "predicted_result": "LOCAL|EMPATE|VISITANTE", "confidence": 0-1,
      "probabilities": {"LOCAL", "EMPATE", "VISITANTE"},
      "over_under": {...} | {}, "predicted_score": {"home", "away"},
@@ -26,6 +26,23 @@ from inference.artifacts import PROJECT_ROOT
 
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 SCHEMA_VERSION = 1
+PROJECT = "mml-premier"   # contrato de despliegue §5 (deploy/CONTRATO_DESPLIEGUE.md)
+SPORT = "soccer"
+
+
+def _iso_with_zone(value):
+    """match_date en ISO 8601 con zona (contrato §5.2). Las fechas del pipeline llegan sin
+    zona pero son UTC (football-data.org `utcDate`; Liga MX solo trae el día), así que
+    naive -> UTC, igual que src/menu_interface.py:_panel_game_date para el panel."""
+    if value in (None, ""):
+        return value
+    import pandas as pd
+    try:
+        ts = pd.Timestamp(value)
+    except (ValueError, TypeError):
+        return value
+    ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
+    return ts.isoformat()
 
 
 def _jsonable(obj):
@@ -58,7 +75,7 @@ def build_document(run: Dict, model_release: str) -> Dict:
         predictions.append({
             "home_team": raw.get("home_team"),
             "away_team": raw.get("away_team"),
-            "match_date": raw.get("match_date"),
+            "match_date": _iso_with_zone(raw.get("match_date")),
             "status": raw.get("status") or (statuses[i] if i < len(statuses) else None),
             "predicted_result": raw.get("predicted_result"),
             "confidence": raw.get("confidence"),
@@ -69,7 +86,8 @@ def build_document(run: Dict, model_release: str) -> Dict:
         })
     return _jsonable({
         "schema_version": SCHEMA_VERSION,
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "project": PROJECT, "sport": SPORT,
+        "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "league": run["league"], "season": run["season"], "phase": run["phase"],
         "matchday": run["matchday"], "model": run["model"], "model_release": model_release,
         "data_warnings": run.get("data_warnings", []),
@@ -105,7 +123,7 @@ def _csv_rows(doc: Dict) -> List[Dict]:
 
 
 def write_outputs(doc: Dict, formats=("json", "csv"), out_dir: Path = OUTPUTS_DIR) -> Dict[str, str]:
-    league_dir = out_dir / doc["league"]
+    league_dir = Path(out_dir).resolve() / doc["league"]  # en Docker: /outputs/..., no el symlink /app/outputs
     league_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
     phase = f"_{doc['phase']}" if doc["phase"] else ""

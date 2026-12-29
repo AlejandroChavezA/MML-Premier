@@ -60,7 +60,10 @@ def main(argv=None) -> int:
     setup_logging(verbose=args.verbose)
     t0 = time.perf_counter()
     timings = {}
-    summary = {"league": args.league, "status": "error"}
+    # Campos mínimos del contrato de despliegue §5.1 (deploy/CONTRATO_DESPLIEGUE.md)
+    summary = {"project": "mml-premier", "command": "check" if args.check else "predict",
+               "league": args.league, "status": "error", "error": None,
+               "n_predictions": 0, "sent": False, "data_warnings": []}
 
     def finish(code: int, **extra) -> int:
         summary.update(extra)

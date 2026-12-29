@@ -66,6 +66,6 @@ def captured_prints():
 
 def record_run(entry: dict, logs_dir: Path = LOGS_DIR) -> None:
     logs_dir.mkdir(parents=True, exist_ok=True)
-    entry = {"timestamp": datetime.now().isoformat(timespec="seconds"), **entry}
+    entry = {"timestamp": datetime.now().astimezone().isoformat(timespec="seconds"), **entry}
     with open(logs_dir / "runs.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False, default=str) + "\n")
